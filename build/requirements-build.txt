@@ -1,0 +1,14 @@
+# Build dependencies for Secure Print Service
+# Install with: pip install -r build/requirements-build.txt
+
+# PyInstaller for creating executable
+pyinstaller>=6.0.0
+
+# Testing dependencies
+requests>=2.31.0  # For test_exe.py
+
+# Windows terminal colors
+colorama>=0.4.6  # For build.py color output on Windows
+
+# Optional: GUI for PyInstaller
+# auto-py-to-exe>=2.40.0

@@ -1,0 +1,80 @@
+<div class="pdf-upload">
+  <div class="upload-header">
+    <h2>Imprimer un PDF</h2>
+  </div>
+
+  <!-- Drag & Drop Zone -->
+  <div
+    class="drop-zone"
+    [class.dragging]="isDragging"
+    [class.disabled]="!isConnected"
+    (dragover)="onDragOver($event)"
+    (dragleave)="onDragLeave($event)"
+    (drop)="onDrop($event)">
+
+    <div class="drop-zone-content" *ngIf="!selectedFile">
+      <div class="drop-icon">📄</div>
+      <p class="drop-text">
+        Glissez-déposez un fichier PDF ici
+      </p>
+      <p class="drop-text-or">ou</p>
+      <label class="file-input-label">
+        <input
+          type="file"
+          accept=".pdf"
+          [disabled]="!isConnected"
+          (change)="onFileSelected($event)"
+          class="file-input">
+        Choisir un fichier
+      </label>
+      <p class="file-size-hint">Taille maximale: 50 MB</p>
+    </div>
+
+    <!-- Selected File Display -->
+    <div class="selected-file" *ngIf="selectedFile">
+      <div class="file-icon">📄</div>
+      <div class="file-info">
+        <div class="file-name">{{ selectedFile.name }}</div>
+        <div class="file-size">{{ fileSize }}</div>
+      </div>
+      <button
+        class="remove-file-btn"
+        (click)="removeFile()"
+        [disabled]="isUploading">
+        ×
+      </button>
+    </div>
+  </div>
+
+  <!-- Success Message -->
+  <div class="success-message" *ngIf="successMessage">
+    <span class="success-icon">✓</span>
+    <span class="success-text">{{ successMessage }}</span>
+  </div>
+
+  <!-- Error Message -->
+  <div class="error-message" *ngIf="errorMessage">
+    <span class="error-icon">⚠️</span>
+    <span class="error-text">{{ errorMessage }}</span>
+    <button class="error-close" (click)="clearMessages()">×</button>
+  </div>
+
+  <!-- Print Button -->
+  <div class="action-buttons">
+    <button
+      class="btn btn-primary btn-large"
+      [disabled]="!selectedFile || !isConnected || isUploading"
+      (click)="printFile()">
+      <span *ngIf="!isUploading">🖨️ Imprimer</span>
+      <span *ngIf="isUploading">
+        <span class="spinner"></span> Envoi en cours...
+      </span>
+    </button>
+  </div>
+
+  <!-- Warning when not connected -->
+  <div class="warning-message" *ngIf="!isConnected">
+    <span class="warning-icon">ℹ️</span>
+    <span class="warning-text">Connectez-vous d'abord pour imprimer des fichiers</span>
+  </div>
+</div>

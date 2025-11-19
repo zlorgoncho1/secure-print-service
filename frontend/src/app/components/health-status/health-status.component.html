@@ -1,0 +1,41 @@
+<div class="health-status">
+  <div class="health-header">
+    <h2>Statut du Service</h2>
+    <button class="refresh-btn" (click)="checkNow()" title="Vérifier maintenant">
+      🔄
+    </button>
+  </div>
+
+  <!-- Health Status Display -->
+  <div class="health-info">
+    <div class="status-row">
+      <label>État:</label>
+      <div class="status-value" [class.healthy]="isHealthy" [class.unhealthy]="!isHealthy">
+        <span class="status-indicator"></span>
+        {{ isHealthy ? 'Service en ligne' : 'Service hors ligne' }}
+      </div>
+    </div>
+
+    <div class="status-row" *ngIf="version">
+      <label>Version:</label>
+      <span class="version-value">{{ version }}</span>
+    </div>
+
+    <div class="status-row" *ngIf="lastCheck">
+      <label>Dernière vérification:</label>
+      <span class="time-value">{{ lastCheck }}</span>
+    </div>
+  </div>
+
+  <!-- Error Message -->
+  <div class="error-message" *ngIf="errorMessage && !isHealthy">
+    <span class="error-icon">⚠️</span>
+    <span class="error-text">{{ errorMessage }}</span>
+  </div>
+
+  <!-- Auto-refresh info -->
+  <div class="info-text">
+    <span class="info-icon">ℹ️</span>
+    Vérification automatique toutes les 5 secondes
+  </div>
+</div>

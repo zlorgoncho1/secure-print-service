@@ -1,0 +1,63 @@
+[run]
+# Source code to measure
+source = src
+
+# Files to omit from coverage
+omit =
+    */tests/*
+    */__pycache__/*
+    */__init__.py
+    */site-packages/*
+    */.venv/*
+    */venv/*
+
+# Branch coverage
+branch = True
+
+[report]
+# Lines to exclude from coverage reports
+exclude_lines =
+    # Standard pragmas
+    pragma: no cover
+    
+    # Don't complain about missing debug code
+    def __repr__
+    def __str__
+    
+    # Don't complain if tests don't hit defensive assertion code
+    raise AssertionError
+    raise NotImplementedError
+    
+    # Don't complain if non-runnable code isn't run
+    if __name__ == .__main__.:
+    if TYPE_CHECKING:
+    
+    # Don't complain about abstract methods
+    @abstractmethod
+    @abc.abstractmethod
+    
+    # Don't complain about pass statements
+    pass
+
+# Precision for percentages
+precision = 2
+
+# Show lines that weren't covered
+show_missing = True
+
+# Show uncovered line numbers
+skip_covered = False
+
+# Skip files with 100% coverage
+skip_empty = False
+
+# Fail if coverage is below this percentage
+fail_under = 70
+
+[html]
+# Directory for HTML coverage reports
+directory = htmlcov
+
+[xml]
+# XML coverage report for CI/CD
+output = coverage.xml

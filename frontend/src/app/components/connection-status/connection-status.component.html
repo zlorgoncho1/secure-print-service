@@ -1,0 +1,47 @@
+<div class="connection-status">
+  <div class="status-header">
+    <h2>Statut de Connexion</h2>
+    <div class="status-badge" [class.connected]="isConnected" [class.disconnected]="!isConnected">
+      <span class="status-dot"></span>
+      {{ isConnected ? 'Connecté' : 'Déconnecté' }}
+    </div>
+  </div>
+
+  <!-- Connection Info -->
+  <div class="connection-info" *ngIf="isConnected">
+    <div class="info-row">
+      <label>Token:</label>
+      <span class="token-value">{{ maskedToken }}</span>
+    </div>
+    <div class="info-row">
+      <label>Imprimante:</label>
+      <span class="printer-value">{{ printerName }}</span>
+    </div>
+  </div>
+
+  <!-- Error Message -->
+  <div class="error-message" *ngIf="errorMessage">
+    <span class="error-icon">⚠️</span>
+    <span class="error-text">{{ errorMessage }}</span>
+    <button class="error-close" (click)="clearError()">×</button>
+  </div>
+
+  <!-- Action Buttons -->
+  <div class="action-buttons">
+    <button
+      *ngIf="!isConnected"
+      class="btn btn-primary"
+      [disabled]="isLoading"
+      (click)="connect()">
+      {{ isLoading ? 'Connexion...' : 'Se Connecter' }}
+    </button>
+
+    <button
+      *ngIf="isConnected"
+      class="btn btn-secondary"
+      [disabled]="isLoading"
+      (click)="disconnect()">
+      {{ isLoading ? 'Déconnexion...' : 'Se Déconnecter' }}
+    </button>
+  </div>
+</div>
